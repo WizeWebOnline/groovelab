@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <!-- Define o padrão de caracteres -->
+    <meta charset="UTF-8">
+    
+    <!-- Responsividade para celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    
+    <!-- Título da página no navegador -->
+    <title>GrooveLab</title>
+    
+    <!-- Fonte usada no projeto -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícone da aba -->
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    
+    <!-- Ícone para menu hamburguer (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* =========================
+           CONFIGURAÇÃO GLOBAL
+        ========================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow: hidden; /* Remove rolagem global */
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2d3748;
+            display: flex;
+            flex-direction: column;
+            /* CORREÇÃO: Usar 100% em vez de 100vh para melhor suporte mobile */
+            height: 100%;
+            overflow: hidden;
+            /* CORREÇÃO: Garantir que o body ocupe toda a tela disponível */
+            min-height: 100%;
+        }
+        
+        /* =========================
+           MENU SUPERIOR
+        ========================= */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 32px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            height: 64px; /* Altura fixa */
+            flex-shrink: 0;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            overflow: hidden;
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Menu desktop - apenas ajuda */
+        .menu-desktop {
+            display: flex;
+            gap: 28px;
+        }
+        
+        .menu-desktop a {
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+        
+        .menu-desktop a:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        /* Menu mobile (hamburguer) */
+        .menu-mobile {
+            display: none;
+        }
+        
+        .hamburger-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .mobile-nav {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            animation: slideDown 0.3s ease;
+            z-index: 99;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .mobile-nav a {
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        
+        .mobile-nav a:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        /* =========================
+           ÁREA PRINCIPAL - CORREÇÃO MOBILE
+        ========================= */
+        .main {
+            flex: 1 1 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 20px;
+            min-height: 0;
+            overflow: hidden;
+            /* CORREÇÃO: Garantir altura mínima em mobile */
+            height: auto;
+        }
+        
+        /* =========================
+           CARD DO EDITOR
+        ========================= */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 25px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            max-width: 750px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            max-height: 100%;
+            display: flex;
+            flex-direction: column;
+            /* CORREÇÃO: Altura máxima relativa */
+            height: auto;
+        }
+        
+        .container h1 {
+            text-align: center;
+            margin-bottom: 16px;
+            color: #2d3748;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            flex-shrink: 0;
+        }
+        
+        /* =========================
+           SEQUENCER
+        ========================= */
+        .sequencer-wrapper {
+            overflow-x: auto;
+            overflow-y: visible;
+            padding: 8px 0;
+            border-radius: 16px;
+            background: #f7fafc;
+            padding: 16px;
+            flex: 1 1 auto;
+            min-height: 0;
+            /* CORREÇÃO: Altura automática */
+            height: auto;
+        }
+        
+        #sequencer {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: min-content;
+        }
+        
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .label {
+            width: 65px;
+            text-align: right;
+            margin-right: 8px;
+            color: #4a5568;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+        
+        /* =========================
+           PASSOS DO SEQUENCER
+        ========================= */
+        .step {
+            width: 40px;
+            height: 40px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step:hover {
+            transform: scale(1.05);
+            background: #cbd5e0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* =========================
+           CORES DOS INSTRUMENTOS
+        ========================= */
+        .row.kick .step.active { 
+            background: #f56565; 
+            box-shadow: 0 0 15px rgba(245, 101, 101, 0.4);
+            border-color: #fc8181;
+        }
+        .row.snare .step.active { 
+            background: #4299e1; 
+            box-shadow: 0 0 15px rgba(66, 153, 225, 0.4);
+            border-color: #63b3ed;
+        }
+        .row.hihat .step.active { 
+            background: #ed8936; 
+            box-shadow: 0 0 15px rgba(237, 137, 54, 0.4);
+            border-color: #f6ad55;
+        }
+        .row.clap .step.active { 
+            background: #9f7aea; 
+            box-shadow: 0 0 15px rgba(159, 122, 234, 0.4);
+            border-color: #b794f4;
+        }
+        .row.tom1 .step.active { 
+            background: #f687b3; 
+            box-shadow: 0 0 15px rgba(246, 135, 179, 0.4);
+            border-color: #fbb6ce;
+        }
+        .row.tom2 .step.active { 
+            background: #4fd1c5; 
+            box-shadow: 0 0 15px rgba(79, 209, 197, 0.4);
+            border-color: #76e4f7;
+        }
+        .row.surdo .step.active { 
+            background: #68d391; 
+            box-shadow: 0 0 15px rgba(104, 211, 145, 0.4);
+            border-color: #9ae6b4;
+        }
+        .row.crash .step.active { 
+            background: #fbbf24; 
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+            border-color: #fcd34d;
+        }
+        
+        .step.playing {
+            outline: 3px solid #667eea;
+            outline-offset: 2px;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        /* =========================
+           BARRA DE CONTROLES
+        ========================= */
+        .control-bar {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            padding: 12px 20px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+            z-index: 90;
+            flex-wrap: wrap;
+            height: 70px; /* Altura fixa */
+            flex-shrink: 0;
+        }
+        
+        .control-bar button {
+            padding: 8px 24px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            letter-spacing: 0.5px;
+            min-width: 65px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .control-bar button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* =========================
+           CONTROLE BPM
+        ========================= */
+        .bpm-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f7fafc;
+            padding: 5px 20px;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+        
+        .bpm-control label {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        #bpm {
+            width: 65px;
+            text-align: center;
+            padding: 6px 10px;
+            border-radius: 25px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        
+        #bpm:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        
+        #bpmSlider {
+            width: 140px;
+            height: 6px;
+            border-radius: 3px;
+            background: #e2e8f0;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        
+        #bpmSlider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.4);
+            border: 2px solid white;
+        }
+        
+        #bpmSlider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.4);
+            border: 2px solid white;
+        }
+        
+        #bpmSlider::-ms-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.4);
+            border: 2px solid white;
+        }
+        
+        #bpmSlider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        
+        #bpmSlider::-moz-range-thumb:hover {
+            transform: scale(1.2);
+        }
+        
+        #bpmSlider::-ms-thumb:hover {
+            transform: scale(1.2);
+        }
+        
+        /* =========================
+           RODAPÉ
+        ========================= */
+        .footer {
+            width: 100%;
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            color: #718096;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            z-index: 80;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.02);
+            height: 40px; /* Altura fixa */
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* CORREÇÃO: Garantir visibilidade */
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* =========================
+           RESPONSIVIDADE - CORREÇÕES PRINCIPAIS
+        ========================= */
+        @media (max-width: 768px) {
+            .menu-desktop {
+                display: none;
+            }
+            
+            .hamburger-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .menu-mobile {
+                display: block;
+            }
+            
+            .topbar {
+                padding: 8px 20px;
+                height: 56px;
+            }
+            
+            .step {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .label {
+                width: 55px;
+                font-size: 11px;
+                margin-right: 5px;
+            }
+            
+            .container {
+                padding: 15px;
+                width: 95%;
+            }
+            
+            .container h1 {
+                font-size: 24px;
+                margin-bottom: 12px;
+            }
+            
+            .sequencer-wrapper {
+                padding: 12px 10px;
+            }
+            
+            .control-bar {
+                gap: 12px;
+                padding: 8px 15px;
+                /* CORREÇÃO: Altura automática no mobile */
+                height: auto;
+                min-height: 70px;
+            }
+            
+            .control-bar button {
+                padding: 8px 16px;
+                font-size: 14px;
+                min-width: 50px;
+            }
+            
+            .bpm-control {
+                padding: 4px 12px;
+                gap: 8px;
+            }
+            
+            #bpmSlider {
+                width: 100px;
+            }
+            
+            .footer {
+                height: auto;
+                min-height: 36px;
+                font-size: 11px;
+                padding: 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .step {
+                width: 28px;
+                height: 28px;
+                border-radius: 6px;
+            }
+            
+            .label {
+                width: 45px;
+                font-size: 10px;
+            }
+            
+            .logo-text {
+                font-size: 18px;
+            }
+            
+            .logo-img {
+                width: 28px;
+                height: 28px;
+            }
+            
+            .bpm-control label {
+                display: none;
+            }
+            
+            .control-bar {
+                gap: 8px;
+                flex-wrap: wrap;
+                /* CORREÇÃO: Mais espaço no mobile */
+                padding: 10px 10px;
+            }
+            
+            .control-bar button {
+                padding: 8px 14px;
+                font-size: 13px;
+                min-width: 45px;
+            }
+            
+            #bpm {
+                width: 55px;
+                padding: 6px;
+                font-size: 13px;
+            }
+            
+            #bpmSlider {
+                width: 80px;
+            }
+            
+            /* CORREÇÃO: Garantir footer visível */
+            .footer {
+                display: flex;
+                min-height: 40px;
+            }
+        }
+        
+        /* =========================
+           CORREÇÃO PARA TELAS MUITO PEQUENAS (Samsung A02)
+        ========================= */
+        @media (max-height: 700px) and (max-width: 480px) {
+            body {
+                /* CORREÇÃO: Ajuste fino para telas muito baixas */
+                height: 100%;
+                overflow: hidden;
+            }
+            
+            .container {
+                padding: 12px 15px;
+            }
+            
+            .container h1 {
+                font-size: 22px;
+                margin-bottom: 8px;
+            }
+            
+            .step {
+                width: 26px;
+                height: 26px;
+            }
+            
+            .sequencer-wrapper {
+                padding: 10px 8px;
+            }
+            
+            .control-bar {
+                padding: 6px 8px;
+                min-height: 60px;
+            }
+            
+            .footer {
+                min-height: 32px;
+                font-size: 10px;
+                padding: 4px;
+            }
+        }
+        
+        /* =========================
+           CORREÇÃO EXTRA PARA EVITAR CORTES
+        ========================= */
+        @media screen and (max-width: 768px) {
+            /* Garantir que o conteúdo principal não ultrapasse */
+            .main {
+                flex: 1 1 auto;
+                min-height: 0;
+            }
+            
+            .container {
+                max-height: calc(100vh - 56px - 70px - 40px);
+            }
+        }
+        
+        /* CORREÇÃO FINAL: Forçar visibilidade do footer em qualquer situação */
+        .footer {
+            display: flex !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        /* Ajuste para telas muito pequenas */
+        @media (max-height: 700px) {
+            .container {
+                padding: 15px 20px;
+            }
+            
+            .container h1 {
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+            
+            .step {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .sequencer-wrapper {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================
+         MENU SUPERIOR DO SITE
+    ========================= -->
+    <header class="topbar">
+        <!-- Logo com imagem da pasta img -->
+        <div class="logo-container">
+            <div class="logo-img">
+                <img src="img/logo.png" alt="GrooveLab Logo" onerror="this.style.display='none';this.parentElement.innerHTML='🎵';">
+            </div>
+            <div class="logo-text">GrooveLab</div>
+        </div>
+        
+        <!-- Menu desktop - apenas ajuda -->
+        <nav class="menu-desktop">
+            <a href="#"><i class="fas fa-question-circle" style="margin-right: 5px;"></i>Ajuda</a>
+        </nav>
+        
+        <!-- Menu mobile (hamburguer) -->
+        <div class="menu-mobile">
+            <button class="hamburger-btn" id="hamburgerBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="mobile-nav" id="mobileNav">
+                <a href="#"><i class="fas fa-question-circle" style="margin-right: 10px;"></i>Ajuda</a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- =========================
+         ÁREA PRINCIPAL
+    ========================= -->
+    <main class="main">
+        <!-- Container que contém o editor -->
+        <div class="container">
+            <h1>Editor de Ritmo</h1>
+            
+            <!-- Área que segura o sequenciador -->
+            <div class="sequencer-wrapper">
+                <!-- Aqui o JavaScript cria as linhas e os passos -->
+                <div id="sequencer"></div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- =========================
+         BARRA DE CONTROLES
+    ========================= -->
+    <div class="control-bar">
+        <!-- Botões de navegação do sequencer - apenas play e stop -->
+        <button id="play"><i class="fas fa-play"></i> Play</button>
+        <button id="stop"><i class="fas fa-stop"></i> Stop</button>
+        
+        <!-- Controle de BPM -->
+        <div class="bpm-control">
+            <label>BPM</label>
+            <input type="number" id="bpm" value="120" min="25" max="200">
+            <input type="range" id="bpmSlider" min="25" max="200" value="120">
+        </div>
+    </div>
+    
+    <!-- =========================
+         RODAPÉ DO SITE
+    ========================= -->
+    <footer class="footer">
+        WizeWeb | Desenvolvido por Roger Bastos <i class="fas fa-heart" style="color: #f56565; margin-left: 5px;"></i>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        /* =========================
+           LISTA DE INSTRUMENTOS
+        ========================= */
+        const instruments = [
+            "kick",
+            "snare",
+            "hihat",
+            "clap",
+            "tom1",
+            "tom2",
+            "surdo",
+            "crash"
+        ];
+        
+        /* quantidade de passos do sequencer */
+        const steps = 16;
+        
+        /* elemento HTML onde o sequencer será criado */
+        const sequencer = document.getElementById("sequencer");
+        
+        /* armazena os passos ativos */
+        let pattern = [];
+        
+        /* passo atual sendo tocado */
+        let currentStep = 0;
+        
+        /* intervalo do playback */
+        let interval;
+        
+        /* =========================
+           CARREGAR SONS (MP3)
+        ========================= */
+        const sounds = {
+            kick: new Audio("audio/kick.mp3"),
+            snare: new Audio("audio/snare.mp3"),
+            hihat: new Audio("audio/hihat.mp3"),
+            clap: new Audio("audio/clap.mp3"),
+            tom1: new Audio("audio/tom1.mp3"),
+            tom2: new Audio("audio/tom2.mp3"),
+            surdo: new Audio("audio/surdo.mp3"),
+            crash: new Audio("audio/crash.mp3")
+        };
+
+        // Pré-carregar os sons para evitar delay
+        Object.values(sounds).forEach(sound => {
+            sound.load();
+            sound.volume = 0.7;
+        });
+        
+        /* =========================
+           CRIAR GRID DO SEQUENCER
+        ========================= */
+        function createGrid() {
+            instruments.forEach((inst, rowIndex) => {
+                pattern[rowIndex] = [];
+                
+                const row = document.createElement("div");
+                row.classList.add("row", inst);
+                
+                const label = document.createElement("div");
+                label.classList.add("label");
+                label.innerText = inst.toUpperCase();
+                row.appendChild(label);
+                
+                /* criar os 16 passos */
+                for (let i = 0; i < steps; i++) {
+                    pattern[rowIndex][i] = false;
+                    
+                    const step = document.createElement("div");
+                    step.classList.add("step");
+                    
+                    /* clique ativa ou desativa passo */
+                    step.addEventListener("click", () => {
+                        pattern[rowIndex][i] = !pattern[rowIndex][i];
+                        step.classList.toggle("active");
+                    });
+                    
+                    row.appendChild(step);
+                }
+                
+                sequencer.appendChild(row);
+            });
+        }
+        
+        /* executa criação do sequencer */
+        createGrid();
+        
+        /* =========================
+           TOCAR PASSOS
+        ========================= */
+        function playStep() {
+            /* remove destaque anterior */
+            document.querySelectorAll(".step").forEach(s => s.classList.remove("playing"));
+            
+            instruments.forEach((inst, rowIndex) => {
+                const row = sequencer.children[rowIndex];
+                const stepElement = row.children[currentStep + 1]; // +1 por causa da label
+                stepElement.classList.add("playing");
+                
+                /* se passo ativo tocar som */
+                if (pattern[rowIndex][currentStep]) {
+                    if (sounds[inst]) {
+                        // Cria uma cópia do som para permitir sobreposição
+                        const sound = sounds[inst].cloneNode();
+                        sound.volume = 0.7;
+                        sound.play().catch(e => {
+                            // Se não conseguir clonar, tenta tocar o original
+                            sounds[inst].currentTime = 0;
+                            sounds[inst].play().catch(err => 
+                                console.log("Erro ao tocar som:", err)
+                            );
+                        });
+                    }
+                }
+            });
+            
+            /* ir para próximo passo */
+            currentStep = (currentStep + 1) % steps;
+        }
+        
+        /* =========================
+           BOTÕES
+        ========================= */
+        document.getElementById("play").onclick = () => {
+            const bpm = document.getElementById("bpm").value;
+            const stepDuration = (60000 / bpm) / 4; // 4 passos por batida
+            
+            clearInterval(interval);
+            interval = setInterval(playStep, stepDuration);
+        };
+        
+        document.getElementById("stop").onclick = () => {
+            clearInterval(interval);
+            document.querySelectorAll(".step").forEach(s => s.classList.remove("playing"));
+            currentStep = 0;
+        };
+        
+        /* =========================
+           SINCRONIZAR BPM
+        ========================= */
+        const bpmInput = document.getElementById("bpm");
+        const bpmSlider = document.getElementById("bpmSlider");
+        
+        bpmSlider.addEventListener("input", () => {
+            bpmInput.value = bpmSlider.value;
+        });
+        
+        bpmInput.addEventListener("input", () => {
+            bpmSlider.value = bpmInput.value;
+        });
+        
+        /* =========================
+           MENU HAMBURGUER
+        ========================= */
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', () => {
+                if (mobileNav.style.display === 'flex') {
+                    mobileNav.style.display = 'none';
+                } else {
+                    mobileNav.style.display = 'flex';
+                }
+            });
+            
+            // Fechar menu ao clicar em um link
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.style.display = 'none';
+                });
+            });
+            
+            // Fechar menu ao redimensionar para desktop
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    mobileNav.style.display = 'none';
+                }
+            });
+        }
+
+        /* =========================
+           VERIFICAR SE OS SONS CARREGARAM
+        ========================= */
+        window.addEventListener('load', () => {
+            console.log("🎵 GrooveLab iniciado!");
+            console.log("📁 Sons carregados da pasta /audio/ (formato MP3)");
+            
+            // CORREÇÃO: Forçar reflow em dispositivos mobile
+            if (window.innerWidth <= 768) {
+                document.body.style.display = 'none';
+                document.body.offsetHeight; // Forçar reflow
+                document.body.style.display = 'flex';
+            }
+        });
+
+        // CORREÇÃO: Ajustar quando a orientação mudar
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => {
+                document.body.style.display = 'none';
+                document.body.offsetHeight;
+                document.body.style.display = 'flex';
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>

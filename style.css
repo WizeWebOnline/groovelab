@@ -1,0 +1,343 @@
+/* =========================
+   CONFIGURAÇÃO GLOBAL
+========================= */
+
+body{
+
+    margin:0;
+    
+    /* Fonte principal do site */
+    font-family:'Inter',sans-serif;
+    
+    /* Cor do fundo da página */
+    background:#f3f4f6;
+    
+    color:#111;
+    
+    /* Layout vertical */
+    display:flex;
+    flex-direction:column;
+    
+    min-height:100vh;
+    
+    }
+    
+    
+    /* =========================
+       MENU SUPERIOR
+    ========================= */
+    
+    .topbar{
+    
+    display:flex;
+    
+    /* logo à esquerda e menu à direita */
+    justify-content:space-between;
+    
+    align-items:center;
+    
+    padding:16px 32px;
+    
+    background:white;
+    
+    border-bottom:1px solid #ddd;
+    
+    }
+    
+    .logo{
+    
+    font-size:20px;
+    font-weight:700;
+    
+    /* cor da marca */
+    color:#10b981;
+    
+    }
+    
+    .menu a{
+    
+    color:#333;
+    
+    margin-left:22px;
+    
+    text-decoration:none;
+    
+    font-size:14px;
+    
+    }
+    
+    /* cor ao passar mouse */
+    .menu a:hover{
+    
+    color:#10b981;
+    
+    }
+    
+    
+    /* =========================
+       ÁREA PRINCIPAL
+    ========================= */
+    
+    .main{
+    
+    flex:1;
+    
+    display:flex;
+    
+    justify-content:center;
+    
+    align-items:center;
+    
+    padding-bottom:120px;
+    
+    }
+    
+    
+    /* =========================
+       CARD DO EDITOR
+    ========================= */
+    
+    .container{
+    
+    background:white;
+    
+    padding:25px;
+    
+    border-radius:12px;
+    
+    /* sombra do card */
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    
+    /* 10% menor no desktop */
+    max-width:730px;
+    
+    width:90%;
+    
+    }
+    
+    
+    /* =========================
+       SEQUENCER
+    ========================= */
+    
+    .sequencer-wrapper{
+    
+    overflow-x:auto;
+    
+    }
+    
+    /* grid geral */
+    #sequencer{
+    
+    display:flex;
+    
+    flex-direction:column;
+    
+    gap:10px;
+    
+    }
+    
+    /* cada linha (instrumento) */
+    .row{
+    
+    display:flex;
+    
+    align-items:center;
+    
+    gap:6px;
+    
+    }
+    
+    /* nome do instrumento */
+    .label{
+    
+    width:70px;
+    
+    text-align:right;
+    
+    margin-right:10px;
+    
+    color:#555;
+    
+    font-weight:600;
+    
+    }
+    
+    
+    /* =========================
+       PASSOS DO SEQUENCER
+    ========================= */
+    
+    .step{
+    
+    width:45px;
+    height:45px;
+    
+    /* cor padrão */
+    background:#e5e7eb;
+    
+    border-radius:6px;
+    
+    cursor:pointer;
+    
+    transition:0.15s;
+    
+    }
+    
+    /* animação ao passar mouse */
+    .step:hover{
+    
+    transform:scale(1.05);
+    
+    }
+    
+    
+    /* =========================
+       CORES DOS INSTRUMENTOS
+    ========================= */
+    
+    .row.kick .step.active{background:#ef4444;}
+    .row.snare .step.active{background:#3b82f6;}
+    .row.hihat .step.active{background:#f59e0b;}
+    .row.clap .step.active{background:#8b5cf6;}
+    .row.tom1 .step.active{background:#fb923c;}
+    .row.tom2 .step.active{background:#06b6d4;}
+    .row.surdo .step.active{background:#22c55e;}
+    .row.crash .step.active{background:#eab308;}
+    
+    
+    /* passo sendo tocado */
+    .step.playing{
+    
+    outline:3px solid black;
+    
+    }
+    
+    
+    /* =========================
+       BARRA DE CONTROLES
+    ========================= */
+    
+    .control-bar{
+    
+    position:fixed;
+    
+    bottom:60px;
+    
+    left:0;
+    
+    width:100%;
+    
+    display:flex;
+    
+    justify-content:center;
+    
+    align-items:center;
+    
+    gap:16px;
+    
+    background:white;
+    
+    border-top:1px solid #ddd;
+    
+    padding:12px;
+    
+    }
+    
+    .control-bar button{
+    
+    padding:10px 18px;
+    
+    border:none;
+    
+    border-radius:8px;
+    
+    background:#10b981;
+    
+    color:white;
+    
+    font-weight:600;
+    
+    cursor:pointer;
+    
+    }
+    
+    
+    /* =========================
+       CONTROLE BPM
+    ========================= */
+    
+    .bpm-control{
+    
+    display:flex;
+    
+    align-items:center;
+    
+    gap:8px;
+    
+    }
+    
+    #bpm{
+    
+    width:60px;
+    
+    text-align:center;
+    
+    }
+    
+    
+    /* =========================
+       RODAPÉ
+    ========================= */
+    
+    .footer{
+    
+    position:fixed;
+    
+    bottom:0;
+    
+    width:100%;
+    
+    text-align:center;
+    
+    padding:14px;
+    
+    background:white;
+    
+    border-top:1px solid #ddd;
+    
+    color:#555;
+    
+    font-size:13px;
+    
+    }
+    
+    
+    /* =========================
+       RESPONSIVIDADE
+    ========================= */
+    
+    @media (max-width:700px){
+    
+    .step{
+    
+    width:32px;
+    height:32px;
+    
+    }
+    
+    .label{
+    
+    width:60px;
+    
+    font-size:13px;
+    
+    }
+    
+    .container{
+    
+    max-width:95%;
+    
+    }
+    
+    }
